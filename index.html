@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Днём Матери, мама Юля!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff8fb1;
+    --deep:#c2185b;
+    --text:#5c3b4a;
+    --cream:#fffdfa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--text);
+    background:linear-gradient(135deg,#ffe3ee,#fff6e8,#e9f3ff,#ffe9f4);
+    background-size:400% 400%;
+    animation:bgShift 22s ease infinite;
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.7;
+  }
+  @keyframes bgShift{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+  }
+
+  /* ---------- Летящие лепестки ---------- */
+  .petals{
+    position:fixed; inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .petal{
+    position:absolute;
+    top:-8vh;
+    animation-name:fall;
+    animation-timing-function:linear;
+    animation-iteration-count:1;
+    will-change:transform,opacity;
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);opacity:0}
+    10%{opacity:.9}
+    90%{opacity:.9}
+    100%{transform:translateY(112vh) rotate(400deg);opacity:0}
+  }
+
+  /* ---------- Общая раскладка ---------- */
+  main{position:relative; z-index:1}
+  section{
+    max-width:1000px;
+    margin:0 auto;
+    padding:clamp(40px,8vw,90px) 22px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .eyebrow{
+    font-size:clamp(.7rem,2.4vw,.85rem);
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--pink);
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Marck Script',cursive;
+    font-weight:400;
+    font-size:clamp(2.2rem,8vw,4.6rem);
+    line-height:1.15;
+    color:#7b3b55;
+    margin-bottom:6px;
+  }
+  h1 .name{
+    display:inline-block;
+    background:linear-gradient(90deg,#ff7fa8,#ff9f6e,#ff7fa8);
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shine 5s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center}}
+
+  /* Портрет */
+  .portrait{
+    width:clamp(150px,38vw,210px);
+    aspect-ratio:1;
+    margin:34px 0 30px;
+    border-radius:50%;
+    padding:6px;
+    background:conic-gradient(from 0deg,#ffb3c9,#ffd9a8,#b8e0ff,#ffb3c9);
+    animation:spin 14s linear infinite;
+    box-shadow:0 18px 45px rgba(194,24,91,.18);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .portrait-inner{
+    width:100%;height:100%;
+    border-radius:50%;
+    background:var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:clamp(3rem,12vw,4.5rem);
+    overflow:hidden;
+    animation:spin 14s linear infinite reverse; /* возвращаем «внутренность» в нормальное положение */
+  }
+  .portrait-inner img{
+    width:100%;height:100%;object-fit:cover;border-radius:50%;
+  }
+
+  .lead{
+    max-width:560px;
+    font-size:clamp(1rem,2.6vw,1.15rem);
+    color:#7a5566;
+    margin-bottom:34px;
+  }
+
+  /* Кнопка */
+  .btn{
+    display:inline-block;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:700;
+    color:#fff;
+    padding:16px 34px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#ff7fa8,#ff9f6e);
+    box-shadow:0 12px 26px rgba(255,127,168,.42);
+    transition:transform .3s ease, box-shadow .3s ease;
+    text-decoration:none;
+  }
+  .btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 18px 34px rgba(255,127,168,.55);
+  }
+  .btn:active{transform:translateY(-1px) scale(.99)}
+
+  /* ---------- Заголовки секций ---------- */
+  h2{
+    font-family:'Marck Script',cursive;
+    font-weight:400;
+    font-size:clamp(1.9rem,6vw,3rem);
+    text-align:center;
+    color:#7b3b55;
+    margin-bottom:clamp(28px,5vw,46px);
+  }
+
+  /* ---------- Карточки ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:26px;
+    padding:30px 24px;
+    text-align:center;
+    box-shadow:0 14px 34px rgba(194,24,91,.09);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 24px 46px rgba(194,24,91,.18);
+  }
+  .card .emoji{
+    font-size:2.4rem;
+    display:block;
+    margin-bottom:12px;
+  }
+  .card h3{
+    font-size:1.05rem;
+    font-weight:800;
+    color:var(--deep);
+    margin-bottom:8px;
+  }
+  .card p{font-size:.95rem;color:#7a5566}
+
+  /* ---------- Письмо ---------- */
+  .letter-section{text-align:center}
+  .letter{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height 1s ease, opacity .8s ease, margin .6s ease;
+    text-align:left;
+    background:var(--cream);
+    border-radius:28px;
+    box-shadow:0 20px 50px rgba(194,24,91,.13);
+    border:1px solid #ffe2ec;
+    margin-top:0;
+    padding:0 clamp(22px,5vw,48px);
+  }
+  .letter.open{
+    max-height:1600px;
+    opacity:1;
+    margin-top:32px;
+    padding:clamp(28px,5vw,48px);
+  }
+  .letter p{margin-bottom:16px;font-size:1.02rem}
+  .letter .poem{
+    font-family:'Marck Script',cursive;
+    font-size:clamp(1.2rem,3.4vw,1.5rem);
+    line-height:1.7;
+    color:var(--deep);
+    text-align:center;
+    background:#fff4f8;
+    border-radius:20px;
+    padding:22px 18px;
+    margin:26px 0;
+  }
+  .letter .sign{
+    font-family:'Marck Script',cursive;
+    font-size:1.6rem;
+    color:var(--pink);
+    text-align:right;
+    margin-bottom:0;
+  }
+
+  /* ---------- Подвал ---------- */
+  footer{
+    text-align:center;
+    padding:70px 22px 90px;
+  }
+  .signature{
+    font-family:'Marck Script',cursive;
+    font-size:clamp(1.6rem,5vw,2.4rem);
+    color:#7b3b55;
+  }
+  .heart{
+    display:inline-block;
+    color:#ff5c8a;
+    animation:beat 1.4s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1)}
+    25%{transform:scale(1.25)}
+    40%{transform:scale(1)}
+    60%{transform:scale(1.18)}
+  }
+  .small{
+    font-size:.85rem;
+    color:#a98b98;
+    margin-top:14px;
+    letter-spacing:.05em;
+  }
+
+  /* ---------- Появление при скролле ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(34px);
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  .reveal.visible{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+  <section class="hero">
+    <p class="eyebrow">Последнее воскресенье ноября</p>
+    <h1>С Днём Матери,<br><span class="name">мама Юля!</span></h1>
+
+    <div class="portrait">
+      <!-- Замените 🌷 на <img src="mama.jpg" alt="Мама Юля"> -->
+      <div class="portrait-inner">🌷</div>
+    </div>
+
+    <p class="lead">
+      Самой доброй, самой красивой и самой любимой на свете —
+      от твоих детей.
+    </p>
+
+    <a href="#letter" class="btn">💌 Открыть письмо для мамы</a>
+  </section>
+
+  <!-- ===== ЗА ЧТО МЫ ТЕБЯ ЛЮБИМ ===== -->
+  <section>
+    <h2 class="reveal">За что мы тебя любим</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="emoji">🍲</span>
+        <h3>За твою кухню</h3>
+        <p>Запах твоих пирогов — самый родной запах на свете.</p>
+      </div>
+      <div class="card reveal">
+        <span class="emoji">🤗</span>
+        <h3>За объятия</h3>
+        <p>В них можно спрятаться от любой непогоды и любой тревоги.</p>
+      </div>
+      <div class="card reveal">
+        <span class="emoji">💬</span>
+        <h3>За добрые советы</h3>
+        <p>Ты всегда знаешь, что сказать, чтобы сразу стало легче.</p>
+      </div>
+      <div class="card reveal">
+        <span class="emoji">🌙</span>
+        <h3>За бессонные ночи</h3>
+        <p>Когда мы болели, ты не спала. Мы это помним и очень ценим.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПИСЬМО ===== -->
+  <section class="letter-section" id="letter">
+    <h2 class="reveal">Письмо для тебя</h2>
+    <button class="btn" id="openBtn">Развернуть письмо 💌</button>
+
+    <article class="letter" id="letterBox">
+      <p>Дорогая наша мама Юля!</p>
+
+      <p>
+        В этот день нам хочется сказать тебе то, что мы, бывает, забываем
+        говорить в суете обычных дней: <strong>спасибо</strong>. За каждый тёплый
+        вечер, за каждый вкусный обед, за твоё терпение и за твои объятия,
+        в которых всегда так спокойно.
+      </p>
+
+      <p>
+        Ты научила нас быть добрыми, не сдаваться и верить в себя.
+        Ты — наш дом, куда всегда хочется возвращаться, где бы мы ни были.
+      </p>
+
+      <p class="poem">
+        Мама Юля, мама наша,<br>
+        Нет тебя на свете краше!<br>
+        Ты — как солнце в небе ясном,<br>
+        Ты — как сад весной прекрасный.<br><br>
+        Мы тебя благодарим<br>
+        За заботу каждый миг,<br>
+        За улыбку, за тепло,<br>
+        За то, что с тобой светло!<br><br>
+        Пусть глаза твои сияют,<br>
+        Пусть цветы благоухают,<br>
+        Пусть здоровье будет крепким,<br>
+        А все дни — добром и светом!
+      </p>
+
+      <p>
+        Мы очень тебя любим. Спасибо, что ты у нас есть.
+      </p>
+
+      <p class="sign">— Твои дети</p>
+    </article>
+  </section>
+
+  <footer>
+    <p class="signature">С любовью, твои дети <span class="heart">❤</span></p>
+    <p class="small">С Днём Матери, мама Юля!</p>
+  </footer>
+
+</main>
+
+<script>
+  /* ---------- Летящие лепестки и сердечки ---------- */
+  (function () {
+    const container = document.querySelector('.petals');
+    const symbols = ['🌸', '🌷', '❀', '✿', '❤️', '💗'];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
+    function spawn() {
+      const el = document.createElement('span');
+      el.className = 'petal';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = (Math.random() * 100) + 'vw';
+      el.style.fontSize = (Math.random() * 16 + 12) + 'px';
+      const dur = Math.random() * 9 + 8;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = (Math.random() * 3) + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 4) * 1000);
+    }
+
+    for (let i = 0; i < 10; i++) setTimeout(spawn, i * 350);
+    setInterval(spawn, 800);
+  })();
+
+  /* ---------- Раскрытие письма ---------- */
+  (function () {
+    const btn = document.getElementById('openBtn');
+    const box = document.getElementById('letterBox');
+
+    btn.addEventListener('click', () => {
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? 'Свернуть письмо 💗' : 'Развернуть письмо 💌';
+      if (isOpen) {
+        setTimeout(() => {
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 350);
+      }
+    });
+  })();
+
+  /* ---------- Появление блоков при скролле ---------- */
+  (function () {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 90);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    items.forEach(el => io.observe(el));
+  })();
+</script>
+
+</body>
+</html>
